@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+mainClass: story-page
+---
+{%- set minutes = content | readingTime %}
+{%- set headings = content | toc %}
+{%- set refs = page.rawInput | claimRefs %}
+{%- set domName = domain | domainName(domains) %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": {{ title | dump | safe }},
+  "description": {{ description | dump | safe }},
+  "datePublished": "{{ page.date | rfc3339 }}",
+  {%- if updated %}
+  "dateModified": "{{ updated | rfc3339 }}",
+  {%- endif %}
+  "articleSection": {{ domName | dump | safe }},
+  "author": { "@type": "Organization", "name": {{ author | dump | safe }} },
+  "publisher": { "@type": "Organization", "name": {{ site.name | dump | safe }}, "url": "{{ site.url }}" },
+  "mainEntityOfPage": "{{ page.url | absoluteUrl }}",
+  "image": "{{ (image or site.defaultImage) | absoluteUrl }}"
+}
+</script>
+
+<article class="story">
+  <header class="story__header">
+    <p class="kicker">
+      Story &middot; <a href="/domains/{{ domain }}/">{{ domName }}</a>
+      {%- if draft %} <span class="badge">Draft</span>{% endif %}
+      {%- if example %} <span class="badge">Example</span>{% endif %}
+    </p>
+    <h1 class="story__title">{{ title }}</h1>
+    {%- if description %}<p class="story__deck">{{ description }}</p>{% endif %}
+    <dl class="record-meta mono">
+      <div><dt>By</dt><dd>{{ author }}</dd></div>
+      <div><dt>Method</dt><dd>{{ method }}</dd></div>
+      <div><dt>Published</dt><dd><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></dd></div>
+      {%- if updated %}<div><dt>Updated</dt><dd><time datetime="{{ updated | isoDate }}">{{ updated | readableDate }}</time></dd></div>{% endif %}
+      <div><dt>Reading</dt><dd>{{ minutes }} min</dd></div>
+      <div><dt>Claims</dt><dd>{{ refs.length }}</dd></div>
+      <div><dt>JSON</dt><dd><a href="/api/v1/stories/{{ page.fileSlug }}.json">/api/v1/stories/{{ page.fileSlug }}.json</a></dd></div>
+    </dl>
+  </header>
+
+  {%- if example %}
+  <p class="notice">This is an example story. It demonstrates the format and its claims are illustrative, not findings.</p>
+  {%- endif %}
+
+  {%- if takeaways %}
+  <aside class="panel panel--accent" aria-labelledby="summary-title">
+    <p id="summary-title" class="panel__title">Structured summary</p>
+    <ol>{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ol>
+  </aside>
+  {%- endif %}
+
+  {%- if headings.length > 1 %}
+  <nav class="panel" aria-labelledby="toc-title">
+    <p id="toc-title" class="panel__title panel__title--muted">Contents</p>
+    <ol class="toc">{% for h in headings %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol>
+  </nav>
+  {%- endif %}
+
+  <div class="prose story__body">
+    {{ content | claimMarks(records, schema) | safe }}
+  </div>
+
+  {%- if refs.length %}
+  <footer class="story__claims">
+    <p class="section-label">Claims this story rests on</p>
+    {%- set list = [] %}
+    {%- for id in refs %}{% if records.claimsById[id] %}{% set list = (list.push(records.claimsById[id]), list) %}{% endif %}{% endfor %}
+    {% include "partials/ledger.njk" %}
+  </footer>
+  {%- endif %}
+</article>
+
+<nav class="record-nav" aria-label="More">
+  <a href="/stories/">&larr; All stories</a>
+  <a href="/domains/{{ domain }}/">More in {{ domName }} &rarr;</a>
+</nav>

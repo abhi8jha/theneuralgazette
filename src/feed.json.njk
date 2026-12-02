@@ -1,0 +1,38 @@
+---
+permalink: /feed.json
+eleventyExcludeFromCollections: true
+---
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": {{ site.name | dump | safe }},
+  "description": {{ site.description | dump | safe }},
+  "home_page_url": "{{ site.url }}/",
+  "feed_url": "{{ '/feed.json' | absoluteUrl }}",
+  "language": "{{ site.language }}",
+  "icon": "{{ '/assets/img/brand/mark.png' | absoluteUrl }}",
+  "favicon": "{{ '/assets/img/brand/favicon.png' | absoluteUrl }}",
+  "authors": [{ "name": {{ site.name | dump | safe }}, "url": "{{ site.url }}/" }],
+  "items": [
+    {%- for a in collections.stories %}
+    {
+      "id": "{{ a.url | absoluteUrl }}",
+      "url": "{{ a.url | absoluteUrl }}",
+      "title": {{ a.data.title | dump | safe }},
+      "summary": {{ a.data.description | dump | safe }},
+      "content_html": {{ a.templateContent | claimMarks(records, schema) | dump | safe }},
+      "content_text": {{ a.templateContent | claimMarks(records, schema) | plain | dump | safe }},
+      "date_published": "{{ a.date | rfc3339 }}",
+      "date_modified": "{{ (a.data.updated or a.date) | rfc3339 }}",
+      "authors": [{ "name": {{ a.data.author | dump | safe }} }],
+      "tags": [{{ a.data.domain | dump | safe }}],
+      "_neural_gazette": {
+        "domain": {{ a.data.domain | dump | safe }},
+        "claims": {{ (a.rawInput | claimRefs) | dump | safe }},
+        "reading_time_minutes": {{ a.templateContent | readingTime }},
+        "takeaways": {{ (a.data.takeaways or []) | dump | safe }},
+        "sources": {{ (a.data.sources or []) | dump | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}

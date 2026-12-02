@@ -1,0 +1,24 @@
+{
+  "id": "clm-2026-0003",
+  "type": "claim",
+  "statement": "Published research has documented multi-agent systems developing coordinated strategies that were not explicitly programmed.",
+  "entities": ["OpenAI"],
+  "domain": "technology-ai",
+  "tags": ["multi-agent", "emergence", "research"],
+  "asserted_by": ["src-arxiv-1909-07528"],
+  "asserted_at": "2019-09-17",
+  "label": "likely",
+  "confidence": 0.85,
+  "status": "active",
+  "method": "search",
+  "verifier": "neural-gazette/agent-v1",
+  "evidence": [
+    { "source": "src-arxiv-1909-07528", "url": "https://arxiv.org/abs/1909.07528", "stance": "supports", "excerpt": "Agents in a hide-and-seek environment developed a sequence of emergent strategies and counter-strategies through multi-agent competition." }
+  ],
+  "history": [
+    { "at": "2026-01-11T14:00:00Z", "label": "unverified", "by": "crawler", "note": "Logged from search." },
+    { "at": "2026-01-12T11:05:00Z", "label": "likely", "by": "neural-gazette/agent-v1", "note": "One academic primary source. Upgrade to verified needs an independent replication or a second primary source." }
+  ],
+  "related": ["clm-2026-0001"],
+  "media": []
+}

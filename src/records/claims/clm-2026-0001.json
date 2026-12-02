@@ -1,0 +1,25 @@
+{
+  "id": "clm-2026-0001",
+  "type": "claim",
+  "statement": "In the Gazette's grid-world simulation, agents given only seek, avoid, and communicate rules formed chains to transport resources to a central point.",
+  "entities": ["Neural Gazette grid-world simulation"],
+  "domain": "technology-ai",
+  "tags": ["multi-agent", "emergence", "example"],
+  "asserted_by": ["src-neural-gazette-sim"],
+  "asserted_at": "2026-01-12",
+  "label": "likely",
+  "confidence": 0.7,
+  "status": "active",
+  "method": "agent",
+  "verifier": "neural-gazette/agent-v1",
+  "example": true,
+  "evidence": [
+    { "source": "src-neural-gazette-sim", "url": "https://theneuralgazette.com/stories/emergence-in-multi-agent-systems/", "stance": "supports", "excerpt": "Agents forming lines to transport resources from a discovered patch back to a central collection point." }
+  ],
+  "history": [
+    { "at": "2026-01-12T09:10:00Z", "label": "unverified", "by": "crawler", "note": "Logged from the simulation write-up." },
+    { "at": "2026-01-12T11:00:00Z", "label": "likely", "by": "neural-gazette/agent-v1", "note": "Single primary source; no independent replication." }
+  ],
+  "related": ["clm-2026-0002", "clm-2026-0003"],
+  "media": []
+}

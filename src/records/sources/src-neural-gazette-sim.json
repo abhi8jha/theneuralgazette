@@ -1,0 +1,11 @@
+{
+  "id": "src-neural-gazette-sim",
+  "type": "source",
+  "name": "Neural Gazette grid-world simulation",
+  "kind": "primary",
+  "url": "https://theneuralgazette.com/stories/emergence-in-multi-agent-systems/",
+  "domain": "technology-ai",
+  "description": "An internal simulation run described in the sample story. Example source: the run is illustrative and its logs are not published.",
+  "first_seen": "2026-01-10",
+  "last_crawled": "2026-01-12T09:00:00Z"
+}

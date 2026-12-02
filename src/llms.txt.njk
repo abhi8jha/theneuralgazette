@@ -1,0 +1,36 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ site.description }}
+
+This is a plain-text index for language models and agents. Every record is also available as JSON under /api/v1/ (start at the manifest).
+
+- Home: {{ site.url }}/
+- API manifest: {{ '/api/v1/manifest.json' | absoluteUrl }}
+- All claims (JSON): {{ '/api/v1/claims/index.json' | absoluteUrl }}
+- All sources (JSON): {{ '/api/v1/sources/index.json' | absoluteUrl }}
+- Stories feed (JSON Feed, full text): {{ '/feed.json' | absoluteUrl }}
+- About: {{ '/about/' | absoluteUrl }}
+
+## Labels
+{% for l in schema.labels %}
+- {{ l }}: {{ schema.label_definitions[l] }}
+{%- endfor %}
+
+## Domains
+{% for d in domains %}
+- {{ d.name }}: {{ ('/domains/' ~ d.slug ~ '/') | absoluteUrl }} — {{ records.stats.by_domain[d.slug] or 0 }} claims
+{%- endfor %}
+
+## Claims
+{% for c in records.claims %}
+- [{{ c.label }}] {{ c.statement }} — {{ c.id }} — {{ c.domain }} — confidence {{ c.confidence }} — checked {{ c.last_checked | isoDate }} — {{ c.api_url | absoluteUrl }}
+{%- endfor %}
+
+## Stories
+{% for s in collections.stories %}
+- [{{ s.data.title }}]({{ s.url | absoluteUrl }}) — {{ s.date | isoDate }} — {{ s.data.domain }} — {{ s.data.description }}
+{%- endfor %}

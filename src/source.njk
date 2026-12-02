@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: records.sources
+  size: 1
+  alias: s
+  addAllPagesToCollections: true
+permalink: /sources/{{ s.id }}/
+eleventyComputed:
+  title: "{{ s.name }}"
+  description: "{{ s.kind }} source in {{ s.domain | domainName(domains) }}. Cited by {{ s.cited.length }} claims."
+---
+<article class="record">
+  <header class="record__header">
+    <p class="kicker">Source {{ s.id }} &middot; <a href="/domains/{{ s.domain }}/">{{ s.domain | domainName(domains) }}</a></p>
+    <h1 class="record__statement">{{ s.name }}</h1>
+    {%- if s.description %}<p class="record__definition">{{ s.description }}</p>{% endif %}
+    <dl class="record-meta mono">
+      <div><dt>Kind</dt><dd>{{ s.kind }}</dd></div>
+      <div><dt>URL</dt><dd><a href="{{ s.url }}">{{ s.url }}</a></dd></div>
+      {%- if s.first_seen %}<div><dt>First seen</dt><dd>{{ s.first_seen | isoDate }}</dd></div>{% endif %}
+      {%- if s.last_crawled %}<div><dt>Last crawled</dt><dd>{{ s.last_crawled | readableDateTime }}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  <section class="record__section">
+    <p class="section-label">Reliability</p>
+    <div class="reliability">
+      {% include "partials/reliability.njk" %}
+      <p class="muted">Computed at build time from the {{ s.reliability.supported }} claim{{ "" if s.reliability.supported == 1 else "s" }} this source supported: {{ s.reliability.verified }} verified, {{ s.reliability.likely }} likely, {{ s.reliability.unverified }} unverified, {{ s.reliability.disputed }} disputed, {{ s.reliability["false"] }} false. Verified counts fully, likely 0.6, unverified 0.5, disputed 0.3, false 0.</p>
+    </div>
+  </section>
+
+  <section class="record__section">
+    <p class="section-label">Claims citing this source</p>
+    {%- if s.cited.length %}
+    <table class="evidence">
+      <thead><tr><th>Stance</th><th>Claim</th><th>Label</th></tr></thead>
+      <tbody>
+        {%- for x in s.cited %}
+        <tr>
+          <td><span class="stance stance--{{ x.stance }}">{{ x.stance }}</span></td>
+          <td><a href="{{ x.url }}">{{ x.statement }}</a></td>
+          <td><a class="chip chip--{{ x.label }}" href="{{ x.url }}">{{ x.label | labelName(schema) }}</a></td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- else %}
+    <p class="empty">Not cited by any claim yet.</p>
+    {%- endif %}
+  </section>
+
+  <footer class="record__footer mono">
+    <a href="{{ s.api_url }}">{{ s.api_url }}</a>
+  </footer>
+</article>
+
+<nav class="record-nav" aria-label="More">
+  <a href="/sources/">&larr; All sources</a>
+</nav>

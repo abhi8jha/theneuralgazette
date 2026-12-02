@@ -1,0 +1,8 @@
+{%- if s.reliability.score === null or s.reliability.supported == 0 -%}
+<span class="mono muted">no supported claims yet</span>
+{%- else -%}
+<span class="meter" title="{{ s.reliability.supported }} supported claims: {{ s.reliability.verified }} verified, {{ s.reliability.likely }} likely, {{ s.reliability.unverified }} unverified, {{ s.reliability.disputed }} disputed, {{ s.reliability["false"] }} false">
+  <span class="meter__bar"><span class="meter__fill" style="width: {{ s.reliability.score * 100 }}%"></span></span>
+  <span class="mono">{{ s.reliability.score | percent }}</span>
+</span>
+{%- endif -%}

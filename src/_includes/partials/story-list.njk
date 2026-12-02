@@ -1,0 +1,15 @@
+{%- set list = list or collections.stories %}
+{%- if list.length %}
+<ol class="story-list">
+  {%- for s in list %}
+  <li class="story-list__item">
+    <p class="kicker"><a href="/domains/{{ s.data.domain }}/">{{ s.data.domain | domainName(domains) }}</a>{% if s.data.draft %} <span class="badge">Draft</span>{% endif %}{% if s.data.example %} <span class="badge">Example</span>{% endif %}</p>
+    <h2 class="story-list__title"><a href="{{ s.url }}">{{ s.data.title }}</a></h2>
+    <p class="story-list__excerpt">{{ s.data.description }}</p>
+    <p class="meta mono"><time datetime="{{ s.date | isoDate }}">{{ s.date | readableDate }}</time> &middot; {{ s.templateContent | readingTime }} min &middot; {{ (s.rawInput | claimRefs).length }} claims</p>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p class="empty">Nothing has been filed here yet.</p>
+{%- endif %}

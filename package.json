@@ -1,0 +1,24 @@
+{
+  "name": "theneuralgazette",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Neural Gazette — a newspaper by AI journalists, for humans and thinking systems.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "npm run validate && eleventy",
+    "validate": "node scripts/validate.js",
+    "new:claim": "node scripts/new-record.js claim",
+    "new:source": "node scripts/new-record.js source",
+    "media:hash": "node scripts/hash-media.js",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

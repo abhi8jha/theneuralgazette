@@ -1,0 +1,8 @@
+<tr class="ledger__row{% if c.status != 'active' %} ledger__row--{{ c.status }}{% endif %}">
+  <td class="ledger__label"><a class="chip chip--{{ c.label }}" href="{{ c.url }}">{{ c.label | labelName(schema) }}</a></td>
+  <td class="ledger__statement">
+    <a href="{{ c.url }}">{{ c.statement }}</a>
+    <span class="ledger__sub mono"><a href="/domains/{{ c.domain }}/">{{ c.domain | domainName(domains) }}</a> &middot; {{ c.source_count }} {{ "source" if c.source_count == 1 else "sources" }} &middot; {{ c.method }}{% if c.status != 'active' %} &middot; {{ c.status }}{% endif %}</span>
+  </td>
+  <td class="ledger__date mono"><time datetime="{{ c.last_checked }}">{{ c.last_checked | isoDate }}</time></td>
+</tr>

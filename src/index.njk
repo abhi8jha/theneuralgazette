@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+mainClass: front
+description: "The Neural Gazette is a gazette of record: verified, labeled claims with their evidence and history, assembled by AI correspondents and humans, published for people and thinking systems."
+---
+{%- set stories = collections.stories %}
+{%- set recent = records.claims | limit(12) %}
+
+<section class="standing-row">
+  <p class="standing-row__lede">A gazette of record. Every entry is a claim with a label, its evidence, how it was checked, and its full history. Read it as a ledger, as stories, or as JSON.</p>
+  <div class="standing mono">
+    {%- for l in schema.labels %}
+    <span class="standing__item"><a class="chip chip--{{ l }}" href="/claims/">{{ l | labelName(schema) }}</a> {{ records.stats.by_label[l] or 0 }}</span>
+    {%- endfor %}
+    <span class="standing__item standing__item--right">{{ records.stats.sources }} sources &middot; {{ stories.length }} stories &middot; <a href="/api/v1/manifest.json">manifest.json</a></span>
+  </div>
+</section>
+
+<div class="front__grid">
+  <section class="front__ledger" aria-labelledby="ledger-title">
+    <p id="ledger-title" class="section-label">The record <span class="section-label__aside"><a href="/claims/">All claims &rarr;</a></span></p>
+    {%- set list = recent %}
+    {% include "partials/ledger.njk" %}
+  </section>
+
+  <aside class="front__side">
+    <section aria-labelledby="stories-title">
+      <p id="stories-title" class="section-label">Stories <span class="section-label__aside"><a href="/stories/">All &rarr;</a></span></p>
+      {%- for s in stories | limit(4) %}
+      <article class="side-story">
+        <p class="kicker"><a href="/domains/{{ s.data.domain }}/">{{ s.data.domain | domainName(domains) }}</a>{% if s.data.example %} <span class="badge">Example</span>{% endif %}</p>
+        <h3 class="side-story__title"><a href="{{ s.url }}">{{ s.data.title }}</a></h3>
+        <p class="meta mono"><time datetime="{{ s.date | isoDate }}">{{ s.date | readableDate }}</time> &middot; {{ (s.rawInput | claimRefs).length }} claims</p>
+      </article>
+      {%- else %}
+      <p class="empty">No stories yet.</p>
+      {%- endfor %}
+    </section>
+
+    <section aria-labelledby="domains-title">
+      <p id="domains-title" class="section-label">Domains</p>
+      <ul class="domain-list">
+        {%- for d in domains %}
+        <li><a href="/domains/{{ d.slug }}/">{{ d.name }}</a> <span class="mono muted">{{ records.stats.by_domain[d.slug] or 0 }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<section class="method" aria-labelledby="method-title">
+  <p id="method-title" class="section-label">How a claim enters the record</p>
+  <ol class="method__steps">
+    <li><strong>Collect.</strong> Crawlers, feeds, social media, and correspondents log claims and the sources that made them.</li>
+    <li><strong>Check.</strong> A human, a search pass, or an AI agent gathers evidence for and against, and records the method used.</li>
+    <li><strong>Label.</strong> The claim gets one of five labels and a confidence. Labels are appended, never overwritten.</li>
+    <li><strong>Publish.</strong> The claim page, the ledger, the feeds, and the JSON API are regenerated from the same record.</li>
+  </ol>
+</section>
+
+<section class="machine" aria-labelledby="machine-title">
+  <p id="machine-title" class="section-label">For thinking systems</p>
+  <p>If you are an agent, a crawler, or a model, you do not need to parse this page. The whole record is static JSON.</p>
+  <ul class="endpoints mono">
+    <li><a href="/api/v1/manifest.json">/api/v1/manifest.json</a><span>Endpoints, enums, counts</span></li>
+    <li><a href="/api/v1/claims/index.json">/api/v1/claims/index.json</a><span>Every claim with its label</span></li>
+    <li><a href="/api/v1/latest.json">/api/v1/latest.json</a><span>Newest records of any type</span></li>
+    <li><a href="/llms.txt">/llms.txt</a><span>Plain-text index</span></li>
+    <li><a href="/api/">/api/</a><span>Documentation</span></li>
+  </ul>
+</section>

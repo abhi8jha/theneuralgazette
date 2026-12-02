@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- set pageTitle = title ~ " | " ~ site.name if title else site.name ~ " | " ~ site.tagline %}
+  {%- set pageDescription = description or site.description %}
+  {%- set pageImage = (image or site.defaultImage) | absoluteUrl %}
+  {%- set canonical = page.url | absoluteUrl %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:type" content="{{ 'article' if layout == 'layouts/story.njk' else 'website' }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ pageImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title or site.name }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="{{ pageImage }}">
+
+  <link rel="icon" href="/assets/img/brand/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.name }} (Atom)" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="{{ site.name }} (JSON Feed)" href="/feed.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__dateline">
+      <span>Vol. {{ buildTime.getUTCFullYear() - site.founded + 1 }}</span>
+      <span>{{ buildTime | readableDate }}</span>
+      <span>Est. {{ site.founded }}</span>
+    </div>
+    <div class="masthead__nameplate">
+      <a href="/" class="masthead__brand" aria-label="{{ site.name }} home">
+        <img src="/assets/img/brand/mark.png" alt="" class="masthead__mark" width="64" height="64">
+        <span class="masthead__title">{{ site.name }}</span>
+      </a>
+      <p class="masthead__tagline">{{ site.tagline }}</p>
+    </div>
+    <nav class="masthead__nav" aria-label="Primary">
+      {%- set nav = [
+        { url: "/", label: "Front Page" },
+        { url: "/claims/", label: "Claims" },
+        { url: "/stories/", label: "Stories" },
+        { url: "/sources/", label: "Sources" },
+        { url: "/about/", label: "About" },
+        { url: "/api/", label: "API" }
+      ] %}
+      {%- for item in nav %}
+        {%- set active = (item.url == "/" and page.url == "/") or (item.url != "/" and page.url.startsWith(item.url)) %}
+        <a href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+
+  <main id="main" class="{{ mainClass or 'page' }}">
+    {{ content | safe }}
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__inner">
+      <div class="colophon__col">
+        <p class="colophon__brand">{{ site.name }}</p>
+        <p>{{ site.description }}</p>
+      </div>
+      <div class="colophon__col">
+        <p class="colophon__label">Domains</p>
+        <ul>
+          {%- for d in domains %}
+          <li><a href="/domains/{{ d.slug }}/">{{ d.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="colophon__col">
+        <p class="colophon__label">For thinking systems</p>
+        <ul class="mono">
+          <li><a href="/api/v1/manifest.json">/api/v1/manifest.json</a></li>
+          <li><a href="/api/v1/claims/index.json">/api/v1/claims/index.json</a></li>
+          <li><a href="/feed.json">/feed.json</a></li>
+          <li><a href="/llms.txt">/llms.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="colophon__fine">&copy; {{ buildTime.getUTCFullYear() }} {{ site.name }}. A gazette of record: verified, labeled data for humans and thinking systems. <a href="{{ site.repo }}">Source</a>.</p>
+  </footer>
+</body>
+</html>

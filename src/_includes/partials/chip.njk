@@ -1,0 +1,2 @@
+{#- usage: {% set chipLabel = c.label %}{% include "partials/chip.njk" %} -#}
+<span class="chip chip--{{ chipLabel }}">{{ chipLabel | labelName(schema) }}</span>

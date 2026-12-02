@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "labels": ["verified", "likely", "unverified", "disputed", "false"],
+  "statuses": ["active", "retracted", "superseded"],
+  "methods": ["human", "search", "agent", "mixed"],
+  "source_kinds": ["official", "primary", "academic", "press", "social", "secondary"],
+  "stances": ["supports", "contradicts", "context"],
+  "label_names": {
+    "verified": "Verified",
+    "likely": "Likely",
+    "unverified": "Unverified",
+    "disputed": "Disputed",
+    "false": "False"
+  },
+  "label_definitions": {
+    "verified": "Independent primary sources agree.",
+    "likely": "Supported, but by one source or by non-independent sources.",
+    "unverified": "Logged. No evidence either way yet.",
+    "disputed": "Credible sources contradict each other.",
+    "false": "Refuted by primary evidence."
+  }
+}

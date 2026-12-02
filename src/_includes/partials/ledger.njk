@@ -1,0 +1,10 @@
+{%- if list.length %}
+<table class="ledger">
+  <thead><tr><th>Label</th><th>Claim</th><th>Checked</th></tr></thead>
+  <tbody>
+    {%- for c in list %}{% include "partials/claim-row.njk" %}{% endfor %}
+  </tbody>
+</table>
+{%- else %}
+<p class="empty">No claims have been entered here yet.</p>
+{%- endif %}

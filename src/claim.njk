@@ -1,0 +1,126 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: records.claims
+  size: 1
+  alias: c
+  addAllPagesToCollections: true
+permalink: /claims/{{ c.id }}/
+eleventyComputed:
+  title: "{{ c.statement }}"
+  description: "{{ c.label | labelName(schema) }} ({{ c.confidence | percent }} confidence). {{ c.evidence.length }} evidence items, verified by {{ c.method }}."
+---
+{%- set domName = c.domain | domainName(domains) %}
+<article class="record">
+  <header class="record__header">
+    <p class="kicker">Claim {{ c.id }} &middot; <a href="/domains/{{ c.domain }}/">{{ domName }}</a>{% if c.example %} <span class="badge">Example</span>{% endif %}</p>
+    <div class="verdict">
+      <span class="chip chip--{{ c.label }} chip--large">{{ c.label | labelName(schema) }}</span>
+      <dl class="verdict__facts mono">
+        <div><dt>Confidence</dt><dd>{{ c.confidence | percent }}</dd></div>
+        <div><dt>Method</dt><dd>{{ c.method }}</dd></div>
+        <div><dt>Verifier</dt><dd>{{ c.verifier }}</dd></div>
+        <div><dt>Last checked</dt><dd><time datetime="{{ c.last_checked }}">{{ c.last_checked | readableDateTime }}</time></dd></div>
+        {%- if c.status != 'active' %}<div><dt>Status</dt><dd class="status--{{ c.status }}">{{ c.status }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    <h1 class="record__statement{% if c.status == 'retracted' %} record__statement--retracted{% endif %}">{{ c.statement }}</h1>
+    <p class="record__definition">{{ schema.label_definitions[c.label] }}</p>
+  </header>
+
+  {%- if c.example %}
+  <p class="notice">Example record. It demonstrates the format; the underlying simulation is illustrative.</p>
+  {%- endif %}
+
+  <section class="record__section">
+    <p class="section-label">Assertion</p>
+    <dl class="record-meta mono">
+      <div><dt>Asserted</dt><dd><time datetime="{{ c.asserted_at }}">{{ c.asserted_at | readableDate }}</time></dd></div>
+      <div><dt>By</dt><dd>{% for id in c.asserted_by %}<a href="/sources/{{ id }}/">{{ records.sourcesById[id].name if records.sourcesById[id] else id }}</a>{% if not loop.last %}, {% endif %}{% else %}unattributed{% endfor %}</dd></div>
+      {%- if c.entities.length %}<div><dt>Entities</dt><dd>{{ c.entities | join(", ") }}</dd></div>{% endif %}
+      {%- if c.tags.length %}<div><dt>Tags</dt><dd>{{ c.tags | join(", ") }}</dd></div>{% endif %}
+    </dl>
+  </section>
+
+  <section class="record__section">
+    <p class="section-label">Evidence</p>
+    {%- if c.evidence.length %}
+    <table class="evidence">
+      <thead><tr><th>Stance</th><th>Source</th><th>Excerpt</th></tr></thead>
+      <tbody>
+        {%- for e in c.evidence %}
+        {%- set s = records.sourcesById[e.source] %}
+        <tr>
+          <td><span class="stance stance--{{ e.stance }}">{{ e.stance }}</span></td>
+          <td><a href="/sources/{{ e.source }}/">{{ s.name if s else e.source }}</a>{% if s %}<span class="mono evidence__kind">{{ s.kind }}</span>{% endif %}<br><a class="mono evidence__url" href="{{ e.url or s.url }}">{{ e.url or s.url }}</a></td>
+          <td class="evidence__excerpt">{% if e.excerpt %}“{{ e.excerpt }}”{% else %}<span class="muted">No excerpt recorded.</span>{% endif %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- else %}
+    <p class="empty">No evidence has been attached yet.</p>
+    {%- endif %}
+  </section>
+
+  {%- if c.media.length %}
+  <section class="record__section">
+    <p class="section-label">Media</p>
+    <div class="media-grid">
+      {%- for m in c.media %}
+      <figure class="media">
+        <img src="{{ m.file }}" alt="{{ m.alt }}" loading="lazy">
+        <figcaption>{{ m.caption }}{% if m.captured_at %} Captured {{ m.captured_at | isoDate }}.{% endif %}{% if m.sha256 %}<br><span class="mono">sha256 {{ m.sha256 }}</span>{% endif %}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="record__section">
+    <p class="section-label">History</p>
+    <ol class="timeline">
+      {%- for h in c.history | reverse %}
+      <li class="timeline__item">
+        <span class="chip chip--{{ h.label }}">{{ h.label | labelName(schema) }}</span>
+        <div class="timeline__body">
+          <p class="mono timeline__meta"><time datetime="{{ h.at }}">{{ h.at | readableDateTime }}</time> &middot; {{ h.by }}</p>
+          {%- if h.note %}<p class="timeline__note">{{ h.note }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  {%- set citing = collections.stories | storiesCiting(c.id) %}
+  {%- if c.related.length or citing.length %}
+  <section class="record__section record__section--cols">
+    {%- if c.related.length %}
+    <div>
+      <p class="section-label">Related claims</p>
+      <ul class="plain-list">
+        {%- for id in c.related %}{% set r = records.claimsById[id] %}{% if r %}
+        <li><a class="chip chip--{{ r.label }}" href="{{ r.url }}">{{ r.label | labelName(schema) }}</a> <a href="{{ r.url }}">{{ r.statement }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if citing.length %}
+    <div>
+      <p class="section-label">Cited in</p>
+      <ul class="plain-list">{% for s in citing %}<li><a href="{{ s.url }}">{{ s.data.title }}</a></li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  <footer class="record__footer mono">
+    <a href="{{ c.api_url }}">{{ c.api_url }}</a>
+    <span>Cite as: {{ site.name }}, {{ c.id }}, checked {{ c.last_checked | isoDate }}</span>
+  </footer>
+</article>
+
+<nav class="record-nav" aria-label="More">
+  <a href="/claims/">&larr; All claims</a>
+  <a href="/domains/{{ c.domain }}/">More in {{ domName }} &rarr;</a>
+</nav>

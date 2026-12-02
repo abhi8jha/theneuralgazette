@@ -1,0 +1,11 @@
+{
+  "id": "src-arxiv-1909-07528",
+  "type": "source",
+  "name": "Baker et al., Emergent Tool Use From Multi-Agent Autocurricula (arXiv:1909.07528)",
+  "kind": "academic",
+  "url": "https://arxiv.org/abs/1909.07528",
+  "domain": "technology-ai",
+  "description": "OpenAI research paper documenting emergent strategies in a multi-agent hide-and-seek environment.",
+  "first_seen": "2026-01-11",
+  "last_crawled": "2026-01-12T09:00:00Z"
+}

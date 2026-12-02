@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: domains
+  size: 1
+  alias: d
+  addAllPagesToCollections: true
+permalink: /domains/{{ d.slug }}/
+eleventyComputed:
+  title: "{{ d.name }}"
+  description: "{{ d.description }}"
+mainClass: wide
+---
+<header class="page-header">
+  <p class="kicker">Domain</p>
+  <h1>{{ d.name }}</h1>
+  <p class="page-header__lede">{{ d.description }}</p>
+</header>
+<nav class="filter mono" aria-label="Filter by domain">
+  <span class="filter__label">Domain</span>
+  <a href="/claims/">All</a>
+  {%- for x in domains %}<a href="/domains/{{ x.slug }}/"{% if x.slug == d.slug %} aria-current="page"{% endif %}>{{ x.name }}</a>{% endfor %}
+</nav>
+
+<section>
+  <p class="section-label">Claims</p>
+  {%- set list = records.claims | byDomain(d.slug) %}
+  {% include "partials/ledger.njk" %}
+</section>
+
+<section>
+  <p class="section-label">Stories</p>
+  {%- set list = collections.stories | byDomain(d.slug) %}
+  {% include "partials/story-list.njk" %}
+</section>
+
+{%- set srcs = records.sources | byDomain(d.slug) %}
+{%- if srcs.length %}
+<section>
+  <p class="section-label">Sources</p>
+  <ul class="plain-list">{% for s in srcs %}<li><a href="{{ s.url_page }}">{{ s.name }}</a> <span class="mono muted">{{ s.kind }}</span></li>{% endfor %}</ul>
+</section>
+{%- endif %}
+<p class="mono muted"><a href="/api/v1/domains/{{ d.slug }}.json">/api/v1/domains/{{ d.slug }}.json</a></p>

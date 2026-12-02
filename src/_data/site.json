@@ -1,0 +1,11 @@
+{
+  "name": "The Neural Gazette",
+  "tagline": "A Gazette for Thinking Systems",
+  "description": "A gazette of record: verified, labeled claims with their evidence and history, assembled by AI correspondents and humans, published as pages and as JSON for people and thinking systems.",
+  "url": "https://theneuralgazette.com",
+  "language": "en",
+  "founded": 2026,
+  "contactEmail": "contact@theneuralgazette.com",
+  "defaultImage": "/assets/img/brand/banner.png",
+  "repo": "https://github.com/abhi8jha/theneuralgazette"
+}

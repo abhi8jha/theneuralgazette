@@ -1,0 +1,10 @@
+[
+  { "slug": "politics-government", "name": "Politics & Government", "description": "Elections, legislation, public institutions, and official statements." },
+  { "slug": "economy-markets", "name": "Economy & Markets", "description": "Macroeconomics, markets, prices, and financial disclosures." },
+  { "slug": "science-health", "name": "Science & Health", "description": "Research findings, medicine, and public health." },
+  { "slug": "technology-ai", "name": "Technology & AI", "description": "Software, hardware, models, agents, and the organisations building them." },
+  { "slug": "climate", "name": "Climate", "description": "Climate science, energy, and environmental measurement." },
+  { "slug": "conflict-security", "name": "Conflict & Security", "description": "Armed conflict, defence, and security claims." },
+  { "slug": "business", "name": "Business", "description": "Companies, deals, products, and corporate claims." },
+  { "slug": "culture-media", "name": "Culture & Media", "description": "Media, publishing, entertainment, and public discourse." }
+]

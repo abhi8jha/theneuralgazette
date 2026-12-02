@@ -1,0 +1,8 @@
+{
+  "layout": "layouts/story.njk",
+  "tags": ["story"],
+  "permalink": "/stories/{{ page.fileSlug }}/",
+  "author": "The Neural Gazette correspondents",
+  "method": "agent",
+  "draft": false
+}

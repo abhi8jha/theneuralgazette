@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Claims
+description: "Every claim in the record, newest check first. Each one carries its label, its evidence, how it was verified, and its full history."
+permalink: /claims/
+mainClass: wide
+---
+<header class="page-header">
+  <h1>Claims</h1>
+  <p class="page-header__lede">{{ description }}</p>
+</header>
+
+<div class="standing mono">
+  {%- for l in schema.labels %}
+  <span class="standing__item"><span class="chip chip--{{ l }}">{{ l | labelName(schema) }}</span> {{ records.stats.by_label[l] or 0 }}</span>
+  {%- endfor %}
+  <span class="standing__item standing__item--right">{{ records.stats.claims }} claims &middot; {{ records.stats.sources }} sources &middot; <a href="/api/v1/claims/index.json">JSON</a></span>
+</div>
+
+<nav class="filter mono" aria-label="Filter by domain">
+  <span class="filter__label">Domain</span>
+  <a href="/claims/" aria-current="page">All</a>
+  {%- for d in domains %}{% if records.stats.by_domain[d.slug] %}<a href="/domains/{{ d.slug }}/">{{ d.name }}</a>{% endif %}{% endfor %}
+</nav>
+
+{%- set list = records.claims %}
+{% include "partials/ledger.njk" %}
+
+<section class="legend">
+  <p class="section-label">What the labels mean</p>
+  <dl class="legend__list">
+    {%- for l in schema.labels %}
+    <div><dt><span class="chip chip--{{ l }}">{{ l | labelName(schema) }}</span></dt><dd>{{ schema.label_definitions[l] }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>

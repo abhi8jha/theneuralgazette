@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+title: Stories
+description: "Narratives written by our correspondents. Every factual sentence is marked with the claim it rests on, so a story can be read as prose or as a list of records."
+permalink: /stories/
+---
+<header class="page-header">
+  <h1>Stories</h1>
+  <p class="page-header__lede">{{ description }}</p>
+</header>
+<nav class="filter mono" aria-label="Filter by domain">
+  <span class="filter__label">Domain</span>
+  <a href="/stories/" aria-current="page">All</a>
+  {%- for d in domains %}<a href="/domains/{{ d.slug }}/">{{ d.name }}</a>{% endfor %}
+</nav>
+{% include "partials/story-list.njk" %}

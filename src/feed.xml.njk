@@ -1,0 +1,26 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name }}</title>
+  <subtitle>{{ site.tagline }}</subtitle>
+  <link href="{{ '/feed.xml' | absoluteUrl }}" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <updated>{% if collections.stories.length %}{{ collections.stories[0].date | rfc3339 }}{% else %}{{ buildTime | rfc3339 }}{% endif %}</updated>
+  <id>{{ site.url }}/</id>
+  <author><name>{{ site.name }}</name></author>
+  {%- for a in collections.stories %}
+  <entry>
+    <title>{{ a.data.title }}</title>
+    <link href="{{ a.url | absoluteUrl }}"/>
+    <updated>{{ (a.data.updated or a.date) | rfc3339 }}</updated>
+    <published>{{ a.date | rfc3339 }}</published>
+    <id>{{ a.url | absoluteUrl }}</id>
+    <category term="{{ a.data.domain }}" label="{{ a.data.domain | domainName(domains) }}"/>
+    <summary>{{ a.data.description }}</summary>
+    <content type="html"><![CDATA[{{ a.templateContent | claimMarks(records, schema) | safe }}]]></content>
+  </entry>
+  {%- endfor %}
+</feed>
