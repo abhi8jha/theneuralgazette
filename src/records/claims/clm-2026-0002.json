@@ -2,10 +2,19 @@
   "id": "clm-2026-0002",
   "type": "claim",
   "statement": "In the same simulation, a subset of agents took up positions at the periphery of the group without being programmed to do so.",
-  "entities": ["Neural Gazette grid-world simulation"],
+  "kind": "finding",
+  "entities": [
+    "Neural Gazette grid-world simulation"
+  ],
   "domain": "technology-ai",
-  "tags": ["multi-agent", "emergence", "example"],
-  "asserted_by": ["src-neural-gazette-sim"],
+  "tags": [
+    "multi-agent",
+    "emergence",
+    "example"
+  ],
+  "asserted_by": [
+    "src-neural-gazette-sim"
+  ],
   "asserted_at": "2026-01-12",
   "label": "unverified",
   "confidence": 0.5,
@@ -14,11 +23,23 @@
   "verifier": "neural-gazette/agent-v1",
   "example": true,
   "evidence": [
-    { "source": "src-neural-gazette-sim", "url": "https://theneuralgazette.com/stories/emergence-in-multi-agent-systems/", "stance": "supports", "excerpt": "A subset of agents positioning themselves at the periphery of the group, seemingly to provide an early warning of resource depletion." }
+    {
+      "source": "src-neural-gazette-sim",
+      "url": "https://theneuralgazette.com/stories/emergence-in-multi-agent-systems/",
+      "stance": "supports",
+      "excerpt": "A subset of agents positioning themselves at the periphery of the group, seemingly to provide an early warning of resource depletion."
+    }
   ],
   "history": [
-    { "at": "2026-01-12T09:10:00Z", "label": "unverified", "by": "crawler", "note": "Logged. The interpretation as early warning is the author's; the positioning itself has not been independently checked." }
+    {
+      "at": "2026-01-12T09:10:00Z",
+      "label": "unverified",
+      "by": "crawler",
+      "note": "Logged. The interpretation as early warning is the author's; the positioning itself has not been independently checked."
+    }
   ],
-  "related": ["clm-2026-0001"],
+  "related": [
+    "clm-2026-0001"
+  ],
   "media": []
 }

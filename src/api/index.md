@@ -28,6 +28,18 @@ Also available: a [JSON Feed](/feed.json) and an [Atom feed](/feed.xml) of stori
 {% endfor %}
 A claim's `label` always equals the last entry in its `history`. Labels are never overwritten, only appended, so the history shows how a verdict evolved. `status` is a lifecycle flag on top: `active`, `retracted`, or `superseded`.
 
+## Evidence rules
+
+A label must be earned. The validator refuses a record whose label exceeds its evidence, and says what is missing. {{ schema.independence }}
+
+{% for l in schema.labels -%}
+- **{{ l | labelName(schema) }}**: {{ schema.evidence_rules[l].text }}
+{% endfor %}
+Every claim has a `kind`, which says what settles it:
+
+{% for k in schema.kinds -%}
+- `{{ k }}`: {{ schema.kind_definitions[k] }}
+{% endfor %}
 ## Example
 
 ```sh

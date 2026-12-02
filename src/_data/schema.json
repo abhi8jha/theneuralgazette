@@ -1,10 +1,36 @@
 {
-  "version": "1.0.0",
-  "labels": ["verified", "likely", "unverified", "disputed", "false"],
-  "statuses": ["active", "retracted", "superseded"],
-  "methods": ["human", "search", "agent", "mixed"],
-  "source_kinds": ["official", "primary", "academic", "press", "social", "secondary"],
-  "stances": ["supports", "contradicts", "context"],
+  "version": "1.1.0",
+  "labels": [
+    "verified",
+    "likely",
+    "unverified",
+    "disputed",
+    "false"
+  ],
+  "statuses": [
+    "active",
+    "retracted",
+    "superseded"
+  ],
+  "methods": [
+    "human",
+    "search",
+    "agent",
+    "mixed"
+  ],
+  "source_kinds": [
+    "official",
+    "primary",
+    "academic",
+    "press",
+    "social",
+    "secondary"
+  ],
+  "stances": [
+    "supports",
+    "contradicts",
+    "context"
+  ],
   "label_names": {
     "verified": "Verified",
     "likely": "Likely",
@@ -18,5 +44,65 @@
     "unverified": "Logged. No evidence either way yet.",
     "disputed": "Credible sources contradict each other.",
     "false": "Refuted by primary evidence."
+  },
+  "kinds": [
+    "event",
+    "quantity",
+    "attribution",
+    "finding",
+    "status",
+    "prediction"
+  ],
+  "kind_definitions": {
+    "event": "Something happened. Settled by a primary record of the event.",
+    "quantity": "A number or measurement. Settled by the publishing body's own data.",
+    "attribution": "Someone said or wrote something. Settled by the original transcript, recording, or post.",
+    "finding": "A research or experimental result. Settled by the primary work plus independent replication or review.",
+    "status": "The current state of something. Settled by the authoritative current source, with a check date.",
+    "prediction": "A statement about the future. Cannot be verified until it resolves; stays unverified."
+  },
+  "strong_source_kinds": [
+    "official",
+    "primary",
+    "academic"
+  ],
+  "credible_source_kinds": [
+    "official",
+    "primary",
+    "academic",
+    "press"
+  ],
+  "evidence_rules": {
+    "verified": {
+      "min_independent_strong_supports": 2,
+      "max_credible_contradicts": 0,
+      "text": "At least two independent supporting sources of kind official, primary, or academic, and no credible contradiction."
+    },
+    "likely": {
+      "min_credible_supports": 1,
+      "text": "At least one supporting source of kind official, primary, academic, or press."
+    },
+    "disputed": {
+      "min_credible_supports": 1,
+      "min_credible_contradicts": 1,
+      "text": "At least one credible supporting and one credible contradicting source."
+    },
+    "false": {
+      "min_strong_contradicts": 1,
+      "max_strong_supports": 0,
+      "text": "At least one contradicting source of kind official, primary, or academic, and no strong support."
+    },
+    "unverified": {
+      "text": "No requirement. The default state."
+    }
+  },
+  "independence": "Sources are independent when they have different IDs and different hostnames in their URLs.",
+  "kind_rules": {
+    "prediction": {
+      "allowed_labels": [
+        "unverified"
+      ],
+      "text": "Predictions stay unverified until they resolve."
+    }
   }
 }

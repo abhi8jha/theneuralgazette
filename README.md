@@ -30,7 +30,7 @@ Requires Node 20 or newer.
 1. Generate a record. The ID is assigned automatically.
 
    ```sh
-   npm run new:claim -- "One checkable sentence." technology-ai agent
+   npm run new:claim -- "One checkable sentence." technology-ai agent event
    ```
 
    This writes `src/records/claims/clm-YYYY-NNNN.json` with label `unverified`.
@@ -41,6 +41,7 @@ Requires Node 20 or newer.
    {
      "id": "clm-2026-0001",
      "statement": "One checkable sentence.",
+     "kind": "event",
      "entities": ["Who or what it is about"],
      "domain": "technology-ai",
      "tags": [],
@@ -67,6 +68,22 @@ Requires Node 20 or newer.
    every `source` must exist in `src/records/sources/`, `confidence` is 0 to 1,
    and enums come from `src/_data/schema.json`. Labels are appended to
    `history`, never overwritten.
+
+   **A label must be earned.** Every claim has a `kind` (`event`, `quantity`,
+   `attribution`, `finding`, `status`, `prediction`), and each label has an
+   evidence rule in `src/_data/schema.json`:
+
+   | Label | Needs |
+   |---|---|
+   | verified | 2+ independent supporting sources of kind official/primary/academic, no credible contradiction |
+   | likely | 1+ supporting source of kind official/primary/academic/press |
+   | disputed | 1+ credible supporting and 1+ credible contradicting source |
+   | false | 1+ contradicting official/primary/academic source, no strong support |
+   | unverified | nothing |
+
+   Independent means different source IDs with different URL hostnames.
+   Predictions stay `unverified` until they resolve. When a label is not
+   earned, `npm run validate` says exactly what is missing.
 
 3. Optionally attach media. Put the file under `src/assets/media/<claim-id>/`
    and add an entry with `file`, `alt`, `caption`, `captured_at`, and a

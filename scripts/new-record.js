@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Creates a correctly shaped record so a person, a crawler, or an agent can add one with a single commit.
-//   npm run new:claim  -- "Statement" [domain] [method]
+//   npm run new:claim  -- "Statement" [domain] [method] [kind]
 //   npm run new:source -- "Name" <url> [kind] [domain]
 import { readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -11,7 +11,7 @@ const now = new Date().toISOString();
 const today = now.slice(0, 10);
 
 if (kind === "claim") {
-  const [statement = "Statement goes here.", domain = "technology-ai", method = "agent"] = args;
+  const [statement = "Statement goes here.", domain = "technology-ai", method = "agent", kind = "event"] = args;
   const year = today.slice(0, 4);
   const existing = readdirSync(join(root, "claims"))
     .map((f) => f.match(new RegExp(`^clm-${year}-(\\d+)\\.json$`)))
@@ -23,6 +23,7 @@ if (kind === "claim") {
     id,
     type: "claim",
     statement,
+    kind,
     entities: [],
     domain,
     tags: [],

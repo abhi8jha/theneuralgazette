@@ -26,6 +26,7 @@ Raised 2026-12-02. Everything stays on GitHub.
 Raised 2026-12-02. A public repository discloses everything committed, including history.
 
 - [x] Private working repo created: `abhi8jha/theneuralgazette_backoffice` (empty, collaborator push access). (2026-12-02)
+- [ ] Verification protocol, remaining: "needs" shown on claim pages and per queue item in the backoffice; single-authority sources; weighting by source reliability. (2026-12-02)
 - [ ] Bootstrap the backoffice repo: layout, intake queue format, publish Action that moves approved records into this repo. Scope first.
 - [ ] Rule: nothing enters this repo unless it is meant to be public forever. Removing something later needs a history rewrite and still cannot recall copies.
 - [ ] Tamper evidence: publish the commit hash of the record in `/api/v1/manifest.json` and sign commits that change records, so anyone can verify fetched data against the repository.
@@ -74,6 +75,8 @@ Raised 2026-12-02.
 - Repository stays public on GitHub Free. GitHub Pro ($4/month) is only needed if the source should become private while the site stays public; it changes nothing else. (2026-12-02)
 
 ## Done
+
+- [x] Verification protocol, bare minimum: claim `kind` and per-label evidence rules in schema.json (v1.1.0); validator refuses unearned labels and reports what is missing; rules published in the API manifest and docs. (2026-12-02)
 
 - [x] Push access: rishu24jha added as collaborator with push rights. (2026-12-02)
 
